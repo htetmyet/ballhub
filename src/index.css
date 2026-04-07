@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-glass: #ffffff;
+  --color-glass-border: #d7e1ee;
+}
+
+@layer base {
+  body {
+    @apply min-h-screen font-sans antialiased text-slate-900;
+    background: 
+      radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.06) 0%, rgba(37, 99, 235, 0) 45%),
+      radial-gradient(circle at 90% 12%, rgba(16, 185, 129, 0.05) 0%, rgba(16, 185, 129, 0) 45%),
+      linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+    background-attachment: fixed;
+  }
+}
+
+.glass-panel {
+  @apply bg-white border border-slate-200 shadow-[0_12px_28px_-18px_rgba(15,23,42,0.12)];
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-panel::before {
+  content: none;
+}
+
+.glass-panel:hover::before {
+  content: none;
+}
+
+.glass-input {
+  @apply bg-white border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-slate-500;
+}
+
+.glass-button {
+  @apply bg-white hover:bg-slate-50 active:bg-slate-100 border border-slate-300 transition-all rounded-xl px-6 py-3 font-bold text-sm text-slate-800 flex items-center justify-center gap-2 tracking-wide uppercase;
+}
+
+.glass-button-primary {
+  @apply bg-blue-600 hover:bg-blue-700 border-blue-600 text-white;
+}
+
+.glass-button-danger {
+  @apply bg-rose-600 hover:bg-rose-700 border-rose-600 text-white;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-400/30 rounded-full hover:bg-slate-500/40 transition-colors;
+}
